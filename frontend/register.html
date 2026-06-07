@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - ConnectSphere</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
+      overflow:hidden;
+    }
+
+    .register-container{
+      width:420px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.4);
+      color:white;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:12px;
+      background:#020617;
+      color:white;
+    }
+
+    .register-btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      background:#38bdf8;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="register-container">
+
+    <h1>ConnectSphere 🚀</h1>
+    <p>Create your account</p>
+
+    <!-- ✅ FIXED: form added + autocomplete OFF -->
+    <form autocomplete="off">
+
+      <div class="input-box">
+        <input type="text" placeholder="Enter Username" autocomplete="off">
+      </div>
+
+      <div class="input-box">
+        <input type="email" placeholder="Enter Email" autocomplete="off">
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Enter Password" autocomplete="new-password">
+      </div>
+
+      <button type="button" class="register-btn" onclick="registerUser()">
+        Register
+      </button>
+
+    </form>
+
+  </div>
+
+<script>
+
+async function registerUser() {
+
+  const inputs = document.querySelectorAll("input");
+
+  const username = inputs[0].value.trim();
+  const email = inputs[1].value.trim();
+  const password = inputs[2].value.trim();
+
+  if (!username || !email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+
+    const response = await fetch(
+      "http://localhost:5000/api/users/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          username,
+          email,
+          password
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    alert(data.message);
+
+    if (response.ok) {
+
+      // ✅ Clear inputs properly
+      inputs.forEach(i => {
+        i.value = "";
+        i.blur();
+      });
+
+      window.location.href = "login.html";
+    }
+
+  } catch (error) {
+    alert("Something went wrong");
+  }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h1>ConnectSphere 🚀</h1>
+
+        <button class="logout-btn">
+            Logout
+        </button>
+
+    </nav>
+
+    <!-- MAIN -->
+
+    <div class="container">
+
+        <!-- PROFILE -->
+
+        <div class="profile-card">
+
+            <!-- COVER -->
+
+            <div class="profile-cover">
+
+                <img
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+                    class="cover-img"
+                    id="coverImg"
+                >
+
+            </div>
+
+            <!-- PROFILE IMAGE -->
+
+            <div class="profile-image-section">
+
+                <img
+                    id="profilePic"
+                    class="profile-main-img"
+                    src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                >
+
+            </div>
+
+            <!-- PROFILE INFO -->
+
+            <div class="profile-info">
+
+                <div class="profile-top-row">
+
+                    <h2 id="profileName">
+                        User
+                    </h2>
+
+                    
+
+                </div>
+
+                <p
+                    class="profile-username"
+                    id="profileUsername"
+                >
+                    @connectsphere
+                </p>
+
+                <p
+                    class="profile-bio"
+                    id="profileBio"
+                >
+                    Welcome to ConnectSphere 🚀
+                </p>
+
+                <!-- EXTRA DETAILS -->
+
+                <div class="profile-details">
+
+                    <p>
+                        📍 <span id="profileLocation">
+                            India
+                        </span>
+                    </p>
+
+                    
+                  <p>
+    🌐 <span id="profileWebsite">
+        connectsphere.com
+    </span>
+</p>
+                    <p>
+                        🎓 <span id="profileProfession">
+                            Full Stack Developer
+                        </span>
+                    </p>
+
+                    <p>
+                        ✨ Joined 2026
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="profile-status">
+
+                <div class="status-box">
+
+                    <h3 id="postsCount">0</h3>
+
+                    <span>Posts</span>
+
+                </div>
+
+                <div class="status-box">
+
+                    <h3 id="followersCount">0</h3>
+
+                    <span>Followers</span>
+
+                </div>
+
+                <div class="status-box">
+
+                    <h3 id="followingCount">0</h3>
+
+                    <span>Following</span>
+
+                </div>
+
+            </div>
+
+            <!-- EDIT PROFILE BUTTON -->
+
+            <button
+                class="edit-profile-main-btn"
+                id="editProfileBtn"
+            >
+                Edit Profile
+            </button>
+<!-- PROFILE POSTS GRID -->
+
+<div class="profile-posts-section">
+
+    <button
+    id="viewLikedPostsBtn"
+    class="edit-profile-main-btn"
+>
+    ❤️ View Liked Posts
+</button>
+
+   
+
+</div>
+  </div>
+
+        <!-- FEED -->
+
+        <div class="feed-section">
+
+            <!-- CREATE POST -->
+
+            <div class="create-post">
+
+                <textarea
+                    id="postContent"
+                    placeholder="What's on your mind?"
+                ></textarea>
+
+                <div id="create-post-actions">
+
+                    <input
+                        type="file"
+                        id="postImage"
+                        multiple
+                    >
+
+                    <button id="postBtn">
+                        Post
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- POSTS -->
+
+            <div id="postsContainer"></div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="right-sidebar">
+
+            <h2>People You May Know</h2>
+
+            <div id="suggestionsContainer"></div>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT PROFILE MODAL -->
+
+    <div
+        class="edit-profile-modal hidden"
+        id="editModal"
+    >
+
+        <div class="edit-profile-box">
+
+            <h2>Edit Profile</h2>
+
+            <!-- PROFILE PREVIEW -->
+
+            <div class="edit-image-section">
+
+                <img
+                    id="editProfilePreview"
+                    src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                >
+
+                <input
+                    type="file"
+                    id="editProfileImage"
+                    hidden
+                >
+
+                <label
+                    for="editProfileImage"
+                    class="change-photo-btn"
+                >
+                    Change Photo
+                </label>
+
+            </div>
+
+            <!-- INPUTS -->
+
+            <input
+                type="text"
+                id="editName"
+                placeholder="Name"
+            >
+
+            <textarea
+                id="editBioInput"
+                placeholder="Write bio..."
+            ></textarea>
+
+            <input
+                type="text"
+                id="editLocation"
+                placeholder="Location"
+            >
+
+            <input
+                type="text"
+                id="editWebsite"
+                placeholder="Website"
+            >
+
+            <input
+                type="text"
+                id="editProfession"
+                placeholder="Profession"
+            >
+
+            <!-- BUTTONS -->
+
+            <div class="edit-buttons">
+
+                <button id="saveProfileChanges">
+                    Save Changes
+                </button>
+
+                <button id="closeEditModal">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+<div id="likedPostModal" class="hidden">
+
+    <div class="liked-modal-content">
+
+        <span id="closeLikedModal">✖</span>
+
+        <img id="likedModalImage">
+
+        <h3 id="likedModalUser"></h3>
+
+        <p id="likedModalText"></p>
+
+        <div id="likedModalStats"></div>
+
+    </div>
+
+</div>
+<div
+    id="likedPostsModal"
+    class="hidden"
+>
+
+    <div class="liked-posts-modal-content">
+
+        <div class="liked-header">
+
+            <h2>❤️ Your Liked Posts</h2>
+
+            <span id="closeLikedPosts">✖</span>
+
+        </div>
+
+        <div id="likedPostsContainer"></div>
+
+    </div>
+
+</div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
